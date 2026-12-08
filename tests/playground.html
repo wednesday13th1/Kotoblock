@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja" data-verification="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F4F2ED">
+  <meta name="description" content="言葉を積んで、新しい言葉を作ろう。縦と横につなげて発見する、時間制限のない日本語のブラウザパズル。">
+  <title>kotoblock. — 言葉を積んで、新しい言葉を。</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=4.4.1">
+  <script type="module" src="./playground.js?v=4.4.1"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header" hidden>
+      <a class="wordmark" href="../" aria-label="ホームに戻る">kotoblock.</a>
+      <span id="current-mode" class="current-mode">フリー</span>
+      
+      <button id="pause" class="icon-button" aria-label="一時停止">Ⅱ</button>
+    </header>
+    <main>
+      <section id="start" class="start-screen" aria-labelledby="start-title">
+        <div class="home-top"><span>言葉から生まれる、落ち物パズル。</span></div>
+        <h1 id="start-title">kotoblock.</h1>
+        <div class="home-editorial">
+          <div class="type-specimens" aria-label="文字の並びで形が変わる、日本語のブロック">
+            <div class="specimen mint"><i>ひ</i><i>ま</i><i>わ</i><i>り</i></div>
+            <div class="specimen book"><i>さ</i><i>さ</i><i>の</i><i>は</i></div>
+            <div class="specimen noon"><i>山</i><i>川</i><i>川</i><i>山</i></div>
+          </div>
+        </div>
+        <div class="home-play"><div class="play-intro"><span>さあ、最初の言葉から。</span><label class="daily-choice"><input id="daily" type="checkbox"> 今日のパズル</label></div>
+          <div class="mode-choices" aria-label="日本語で開始">
+            <button id="play" data-mode="japanese"><strong>遊ぶ</strong><span>漢字・ひらがな・カタカナ</span><b aria-hidden="true">↗</b></button>
+          </div>
+        </div>
+        <div class="home-bottom"><p>自己ベスト <strong id="home-best">0</strong></p><p id="today-best">今日の記録：まだありません</p><button id="help-open" class="text-button">遊び方</button></div>
+      <details class="vocabulary"><summary id="vocabulary-summary">これまでに発見した言葉</summary><p id="vocabulary-words"></p></details></section>
+
+      <section id="game" class="game-screen" aria-label="ゲーム" hidden>
+        <div class="play-area">
+          <div class="board-column">
+            <div class="board-frame">
+              <canvas id="board" tabindex="0" aria-label="10列18行の盤面。マウス移動で左右移動、左クリックで即時落下・配置、上下移動で回転。右クリック・ホイールでも回転できます。"></canvas>
+              <div id="pause-panel" class="pause-panel" hidden><p class="eyebrow">一時停止</p><h2>ひと休み。</h2><button id="resume" class="primary">つづける</button><button id="restart" class="quiet">最初から遊ぶ</button><button id="pause-home" class="text-button">ホームに戻る</button><label class="motion-setting"><input id="reduce-motion" type="checkbox"> 動きを減らす</label></div>
+              <div id="clear-feedback" class="clear-feedback" role="status" aria-live="polite"></div>
+              <div id="word-feedback" class="word-feedback" role="status" aria-live="polite"></div>
+              <div id="rectangle-feedback" class="rectangle-feedback" aria-live="polite"></div>
+            </div>
+            <div class="mouse-help" aria-label="マウス操作"><span><svg viewBox="0 0 16 20" aria-hidden="true"><rect x="3" y="1" width="10" height="17" rx="5"/><path d="M8 1v7M3 8h10"/></svg>マウス移動：左右移動</span><span><svg viewBox="0 0 16 20" aria-hidden="true"><rect x="3" y="1" width="10" height="17" rx="5"/><path d="M8 1v7M3 8h10"/></svg>左クリック：落下</span><span><svg viewBox="0 0 16 20" aria-hidden="true"><rect x="3" y="1" width="10" height="17" rx="5"/><path d="M8 1v7M3 8h10"/></svg>マウス上下：回転</span></div><div class="board-bottom"><span id="line-count">0ライン</span><span id="word-projection" class="word-projection" aria-live="polite"></span></div>
+          </div>
+          <aside class="word-panel">
+            <div class="score"><span class="eyebrow" id="score-label">スコア</span><strong id="score">0</strong></div>
+            <p class="best">自己ベスト <strong id="live-best">0</strong></p>
+            <div class="prompt-heading"><span class="eyebrow">文字数</span></div>
+            <div class="upcoming"><ol id="upcoming" aria-label="指定された文字数"></ol></div>
+            <div class="reservation"><span class="eyebrow" id="preview-label">かたち</span><canvas id="reserved" aria-label="形状プレビュー"></canvas></div>
+            <div id="recent-words" class="recent-words"><div class="found-heading"><span>発見した単語</span><span id="found-count"></span></div><ol id="recent-found" aria-label="今回発見した単語"></ol></div>
+
+
+          </aside>
+          <div class="input-dock">
+            <div class="input-heading"><label id="word-label" for="word">言葉を入力</label><span id="input-count">0 / 8文字</span></div>
+            <form id="word-form" class="word-form" novalidate><div class="input-cells"><input id="word" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="64" placeholder="例：さくら、図書館" aria-describedby="input-status input-count"></div><button id="generate" type="submit" class="primary">生成 <span aria-hidden="true">↵</span></button></form>
+            <p id="input-status" class="input-status" role="status" aria-live="polite"></p>
+            
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="result-screen" aria-labelledby="result-title" hidden>
+        <p class="eyebrow" id="end-reason"></p><h1 id="result-title">言葉を、積み重ねた。</h1><p id="new-record" class="new-record" hidden>自己ベスト更新</p>
+        <div class="result-score"><span class="eyebrow" id="result-score-label">今回のスコア</span><strong id="final-score">0</strong><p class="best">自己ベスト <strong id="best">0</strong></p><p id="score-difference"></p></div>
+        <div class="result-stats"><div><span>最大連鎖</span><strong id="final-chain">0</strong></div><div><span>最大長方形</span><strong id="final-rectangle">0</strong><small>セル</small></div><div><span>消去ライン</span><strong id="final-lines">0</strong></div></div>
+        <p id="record-detail" class="record-detail"></p>
+        <details id="found-list" class="vocabulary"><summary id="found-summary">今回発見した言葉</summary><p id="found-words"></p></details>
+        <div class="result-actions"><button id="again" class="primary">もう一度 <span aria-hidden="true">↵</span></button><button id="home" class="text-button">ホームに戻る</button></div>
+      </section>
+      <p id="support-error" role="alert" hidden></p>
+    </main><footer class="dictionary-credit"><a href="../licenses/japanese_dictionary_LICENSE.txt">判定辞書：JMdict / EDRDG · 424,607表記 · CC BY-SA 4.0</a></footer>
+    <dialog id="help"><div class="help-heading"><h2>遊び方</h2><button id="help-close" class="text-button" aria-label="遊び方を閉じる">閉じる ×</button></div><ol class="help-steps"><li><strong>言葉を、形に。</strong><p>サイトが毎回ランダムに指定する1〜8文字で入力。漢字・ひらがな・カタカナの、判定辞書に登録された言葉を使います。未登録なら生成しません。Enterか生成ボタンでブロックに。</p></li><li><strong>ぴたりと、積む。</strong><p>移動・回転して隙間へ。接地後も1000msは動かせます。屋根の横で自然落下を待ち、横へ滑り込ませよう。左クリックで即時配置。マウスを上へ動かすと時計回り、下へ動かすと逆回転。右クリック・ホイールも使えます。同じ文字の有無や並びで形が変わります。入力中のプレビューがヒント。</p></li><li><strong>つなげて、発見。</strong><p>異なるピースをまたいで、左から右・上から下に2文字以上の単語を作ると1語につき+10。同じセルの語は一度だけ。予告の金枠がヒント。</p></li><li><strong>消して、つなげる。</strong><p>単語だけでは消えません。長方形を育てて縦横の言葉を探そう。横一列が埋まると消え、重力で新しい言葉が生まれることも。</p></li></ol><p class="help-foot">配置+1・単語+10・長方形+5・1ライン+5。<br>同じ入力は何度でも。時間制限もありません。<br>今日のパズルは、同じ日なら共通の盤面と指定文字数です。</p><label class="motion-setting"><input id="help-reduce-motion" type="checkbox"> 動きを減らす</label></dialog>
+  </div>
+</body>
+</html>

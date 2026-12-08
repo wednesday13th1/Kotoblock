@@ -1,0 +1,46 @@
+{
+  "source": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+  "project": "https://www.edrdg.org/jmdict/j_jmdict.html",
+  "copyright": "JMdict © Electronic Dictionary Research and Development Group",
+  "license": "CC-BY-SA-4.0",
+  "licenseURL": "https://www.edrdg.org/edrdg/licence.html",
+  "builtUTC": "2026-12-08T10:46:05.762460+00:00",
+  "entries": 219426,
+  "spellings": 829763,
+  "conversion": "JMdict written forms/readings and optional supplied JSON, NFKC and deduplicated. JMnedict restricted to place names and railway stations; personal-name categories excluded. No synthetic words. Scoring minimum remains 2.",
+  "supplement": {
+    "source": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    "sourceSHA256": "f2b5db89867a735734385878383f2a613871a872be664b458176e04b5f2e6735",
+    "fileSHA256": "083bad2794b49a9981db848b9f371442ea522c3ebd1dbefbfbabe495c663343e",
+    "suppliedSpellings": 446145,
+    "addedAfterNormalization": 0
+  },
+  "namedEntities": {
+    "source": "https://www.edrdg.org/pub/Nihongo/JMnedict.xml.gz",
+    "documentation": "https://www.edrdg.org/enamdict/enamdict_doc.html",
+    "sourceSHA256": "a686c0a81fa4965cb5fa5e19a138d99fc04702edf2fb38fac496638a50d932ba",
+    "categories": [
+      "place name",
+      "railway station"
+    ],
+    "entries": 218539,
+    "addedSpellings": 383500,
+    "license": "CC-BY-SA-4.0"
+  },
+  "playableSpellings": 424607,
+  "playableScoreSpellings": 421311,
+  "playablePolicy": "Supplied filtered JMdict list only, normalized NFKC. Exact matches required for input and scoring. Archive/JMnedict entries excluded.",
+  "scoreEligibleSpellings": 826299,
+  "oneCharacterSpellings": 3464,
+  "archiveSourceSHA256": "f2b5db89867a735734385878383f2a613871a872be664b458176e04b5f2e6735",
+  "playableInputSpellings": 386313,
+  "filteredDictionary": {
+    "file": "japanese_dictionary.json",
+    "fileSHA256": "61a6d93fa0b74a8f8ad57aa318e0a89cad1c2a843ff95f318c6105181ce6dddd",
+    "licenseFile": "japanese_dictionary_LICENSE.txt",
+    "licenseSHA256": "95156bb9e2b1f7a47776f3a628a644f9fb735f312727e33514ff88b86a64e3b9",
+    "suppliedSpellings": 424607,
+    "providedSourceSnapshot": "2026-12-08",
+    "normalization": "NFKC at import; source supplied as NFC"
+  }
+}

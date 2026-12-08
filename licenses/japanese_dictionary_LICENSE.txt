@@ -1,0 +1,25 @@
+Japanese dictionary word list for Between Words
+Source: JMdict/EDICT Project, Electronic Dictionary Research and Development Group (EDRDG).
+The underlying data is © EDRDG and its contributors.
+Source file: https://www.edrdg.org/pub/Nihongo/JMdict_e.gz
+Source snapshot: 2026-12-08 (as recorded in XML).
+Project: https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+EDRDG licence: https://www.edrdg.org/edrdg/licence.html
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This derived word list is distributed under CC BY-SA 4.0.
+Modifications: extracted keb and reb fields, applied NFC normalization,
+removed search-only and irregular spelling tags and explicit erroneous-form
+entries, restricted to Japanese-script tile characters, deduplicated and sorted.
+No AI-generated words or automatic kana conversion were added.
+424,607 unique strings, of which 383,017 have 2–8 Unicode code points.
+Different spellings and readings of the same dictionary entry count separately.
+The word list includes attested expressions, historical words and specialized
+terms when present in the source. It is not a complete or error-free record
+of every Japanese word. Some legitimate irregular spellings are excluded.
+
+App acknowledgement example:
+This app uses data from the JMdict dictionary project of the EDRDG, licensed
+under CC BY-SA 4.0. The data was adapted into a filtered Japanese word list.
+Include the source and license links above on an accessible About/Sources screen.
